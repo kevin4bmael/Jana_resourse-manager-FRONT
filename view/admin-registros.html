@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Registros</title>
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+    <div id="sidebar-container"></div>
+
+    <div class="main-content">
+        <header>
+            <h1>Registros do Sistema</h1>
+        </header>
+
+        <section class="table-section">
+            <h2>Registros Cadastrados</h2>
+            <div class="search-container">
+                <input id="searchRegistroId" type="number" placeholder="🔍 Buscar por ID do registro">
+                <button id="btnSearchRegistro" class="btn-search">Buscar</button>
+                <button id="btnShowAllRegistros" class="btn-reset">Mostrar Todos</button>
+                <input id="searchUserId" type="number" placeholder="👤 Buscar por ID do usuário" style="width:140px">
+                <button id="btnListByUser" class="btn-secondary">Listar por Usuário</button>
+                <button id="btnListPendentes" class="btn-secondary">Listar Pendentes</button>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Item</th>
+                            <th>Número</th>
+                            <th>Ano</th>
+                            <th>Turma</th>
+                            <th>Período</th>
+                            <th>Retirada</th>
+                            <th>Devolução</th>
+                            <th>Status Entrega</th>
+                            <th>Status Recurso</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="registros-table-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script type="module" src="../js/admin-registros.js"></script>
+</body>
+</html>

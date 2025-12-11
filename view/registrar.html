@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JANA - Criar Conta</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/registrar.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h2>Novo Cadastro</h2>
+                <p>Preencha os dados para começar</p>
+            </div>
+            
+            <form id="register-form">
+                <div class="input-group">
+                    <label for="matricula">Matrícula</label>
+                    <input type="number" id="matricula" placeholder="Ex: 12345" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="nome">Nome Completo</label>
+                    <input type="text" id="nome" placeholder="Seu nome" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" placeholder="seu@email.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" placeholder="Crie uma senha forte" required>
+                </div>
+
+                <button type="submit">Cadastrar</button>
+            </form>
+
+            <div class="footer">
+                <p>Já possui uma conta? <a href="login.html">Fazer Login</a></p>
+            </div>
+        </div>
+    </div>
+    <script src="../js/registrar.js"></script>
+</body>
+</html>

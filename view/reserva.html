@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciamento de Reservas</title>
+    <link rel="stylesheet" href="../css/reserva.css">
+</head>
+<body>
+
+    <div id="sidebar-container"></div>
+
+    <div class="main-content">
+        <header>
+            <h1>Reservas</h1>
+        </header>
+
+        <section class="recursos-section">
+            <h2>Recursos disponíveis</h2>
+            <div id="recursos-list" class="recursos-list"></div>
+        </section>
+
+        <div class="table-container">
+            <table id="reservasTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Recurso</th>
+                        <th>Local</th>
+                        <th>Data</th>
+                        <th>Período</th>
+                        <th>Horários</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="modalReserva" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Nova Reserva</h2>
+            <form id="reservaForm">
+                <input type="hidden" id="reservaId">
+                <div class="form-group">
+                    <label for="recursoId">Recurso</label>
+                    <input type="number" id="recursoId" required readonly>
+                </div>
+                <div class="form-group">
+                    <label for="localSelect">Local</label>
+                    <select id="localSelect" required>
+                        <option value="">Selecione um local</option>
+                    </select>
+                </div>
+                <input type="hidden" id="localId">
+                <div class="form-group">
+                    <label for="dataReservada">Data</label>
+                    <input type="date" id="dataReservada" required>
+                </div>
+                <div class="form-group">
+                    <label for="periodo">Período</label>
+                    <select id="periodo" required>
+                        <option value="MANHA">Manhã</option>
+                        <option value="TARDE">Tarde</option>
+                        <option value="INTEGRAL">Integral</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="horaRetirada">Hora Retirada</label>
+                    <input type="time" id="horaRetirada" required>
+                </div>
+                <div class="form-group">
+                    <label for="horaEntrega">Hora Entrega</label>
+                    <input type="time" id="horaEntrega">
+                </div>
+                <div class="form-group">
+                    <label for="observacao">Observação</label>
+                    <textarea id="observacao" rows="3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Salvar</button>
+                    <button type="button" class="btn-secondary" id="btnCancel">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="../js/reserva.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JANA - Retirada e Devolução</title>
+    <link rel="stylesheet" href="../css/registro.css">
+</head>
+<body>
+
+    <div id="sidebar-container"></div>
+
+    <main class="content">
+        <header>
+            <h1>Controle de Registros</h1>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('retirada')">Realizar Retirada</button>
+            <button class="tab-btn" onclick="showTab('devolucao')">Realizar Devolução</button>
+        </div>
+
+        <section id="retirada" class="form-section active">
+            <h2>Nova Retirada</h2>
+            <form id="formRetirada">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>Código/Número da Reserva</label>
+                        <input type="number" id="codigoReserva" placeholder="Digite o código da reserva" required>
+                        <button type="button" class="action-btn" onclick="buscarReserva()" style="margin-top: 5px; padding: 8px;">
+                            Buscar Reserva
+                        </button>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Nome do Solicitante</label>
+                        <input type="text" id="nomeSolicitante" readonly>
+                    </div>
+                    <div class="input-group">
+                        <label>Item</label>
+                        <input type="text" id="itemReserva" readonly>
+                    </div>
+                    <div class="input-group">
+                        <label>Número</label>
+                        <input type="number" id="numeroItem" readonly>
+                    </div>
+                    <div class="input-group">
+                        <label>Ano</label>
+                        <input type="text" id="anoItem" readonly>
+                    </div>
+                    <div class="input-group">
+                        <label>Turma</label>
+                        <input type="text" id="turmaReserva" readonly>
+                    </div>
+                    <div class="input-group">
+                        <label>Período</label>
+                        <select id="periodoReserva" disabled>
+                            <option value="MANHA">Manhã</option>
+                            <option value="TARDE">Tarde</option>
+                            <option value="NOITE">Noite</option>
+                        </select>
+                    </div>
+                    
+
+                    <input type="hidden" id="reservaId">
+                    <input type="hidden" id="recursoId">
+                    <input type="hidden" id="localId">
+                    <input type="hidden" id="userId">
+                    <input type="hidden" id="statusRecurso" value="OCUPADO">
+                </div>
+                <button type="submit" class="action-btn" id="btnConfirmarRetirada" disabled>
+                    Confirmar Retirada
+                </button>
+            </form>
+        </section>
+
+        <section id="devolucao" class="form-section">
+            <h2>Registrar Devolução</h2>
+            <form id="formDevolucao">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>Código/Número do Registro</label>
+                        <input type="number" id="codigoRegistro" placeholder="Digite o código do registro" required>
+                        <button type="button" class="action-btn" onclick="buscarRegistroDevolucao()" style="margin-top: 5px; padding: 8px;">
+                            Buscar Registro
+                        </button>
+                    </div>
+                    
+
+                    <div class="input-group">
+                        <label>Nome do Solicitante</label>
+                        <input type="text" id="nomeDevolucao" readonly>
+                    </div>
+                    <div class="input-group">
+                        <label>Item</label>
+                        <input type="text" id="itemDevolucao" readonly>
+                    </div>
+                    <div class="input-group">
+                        <label>Data Retirada</label>
+                        <input type="text" id="dataRetirada" readonly>
+                    </div>
+                    
+                    <input type="hidden" id="registroId">
+                    
+                    <div class="input-group">
+                        <label>Status do Recurso (Pós-uso)</label>
+                        <select id="statusRecursoPosUso" required>
+                            <option value="DISPONIVEL">Disponível</option>
+                            <option value="OCUPADO">Ocupado</option>
+                            <option value="RESERVADO">Reservado</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="action-btn return-btn" id="btnConfirmarDevolucao" disabled>
+                    Confirmar Devolução
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <script type="module" src="../js/registro.js"></script>
+</body>
+</html>

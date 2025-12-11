@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JANA - Dashboard</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+    <div id="sidebar-container"></div>
+
+    <div class="main-content">
+        <header>
+            <h1>Visão Geral</h1>
+            <div class="date-display" id="current-date"></div>
+        </header>
+
+        <div class="user-info-section">
+            <h2 id="user-name">Bem-vindo!</h2>
+        </div>
+
+        <div class="cards-container">
+            <div class="card">
+                <h3>Seus Registros</h3>
+                <p id="total-user-registros">0</p>
+            </div>
+            <div class="card">
+                <h3>Pendências</h3>
+                <p id="total-user-pendentes">0</p>
+            </div>
+        </div>
+
+        <section class="table-section">
+            <h2>Seus Itens Pendentes de Devolução</h2>
+            <div class="table-wrapper">
+                <table id="tabela-pendentes">
+                    <thead>
+                        <tr>
+                            <th>Recurso</th>
+                            <th>Data Retirada</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script type="module" src="../js/dashboard.js"></script>
+</body>
+</html>

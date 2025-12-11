@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Locais</title>
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+    <div id="sidebar-container"></div>
+
+    <div class="main-content">
+        <header>
+            <h1>Administração — Locais</h1>
+        </header>
+
+        <section class="form-section">
+            <h2>Cadastrar / Alterar Local</h2>
+            <form id="localForm">
+                <input type="hidden" id="localId">
+                <div class="form-group">
+                    <label for="local">Tipo de Local</label>
+                    <select id="local" required>
+                        <option value="SALA_DE_AULA">Sala de Aula</option>
+                        <option value="AUDITORIO">Auditório</option>
+                        <option value="PATIO">Pátio</option>
+                        <option value="BIBLIOTECA">Biblioteca</option>
+                        <option value="QUADRA">Quadra</option>
+                        <option value="REFEITORIO">Refeitório</option>
+                        <option value="SECRETARIA">Secretaria</option>
+                        <option value="LABORATORIO">Laboratório</option>
+                        <option value="INFORMATICA">Informática</option>
+                        <option value="OUTRO">Outro</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="ano">Ano</label>
+                    <select id="ano">
+                        <option value="" disabled selected>Selecione o ano</option>
+                        <option value="PRIMEIRO">Primeiro</option>
+                        <option value="SEGUNDO">Segundo</option>
+                        <option value="TERCEIRO">Terceiro</option>
+                        <option value="QUARTO">Quarto</option>
+                        <option value="QUINTO">Quinto</option>
+                        <option value="SEXTO">Sexto</option>
+                        <option value="SETIMO">Sétimo</option>
+                        <option value="OITAVO">Oitavo</option>
+                        <option value="NONO">Nono</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="turma">Turma</label>
+                    <select id="turma">
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                        <option value="E">E</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Salvar Local</button>
+                    <button type="button" id="btnCancelLocal" class="btn-secondary">Cancelar</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="table-section">
+            <h2>Locais Cadastrados</h2>
+            <div class="search-container">
+                <input id="searchLocalId" type="number" placeholder="🔍 Buscar por ID do local">
+                <button id="btnSearchLocal" class="btn-search">Buscar</button>
+                <button id="btnShowAllLocais" class="btn-reset">Mostrar Todos</button>
+            </div>
+            <div class="table-container">
+                <table id="locaisTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Tipo</th>
+                            <th>Ano</th>
+                            <th>Turma</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script type="module" src="../js/locais.js"></script>
+</body>
+</html>

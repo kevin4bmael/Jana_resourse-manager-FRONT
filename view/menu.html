@@ -1,0 +1,114 @@
+<style>
+.sidebar {
+    width: 250px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.logo span {
+    font-size: 12px;
+    font-weight: normal;
+    display: block;
+    margin-top: 5px;
+}
+
+.sidebar nav a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    transition: background 0.3s;
+    font-size: 16px;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.user-area {
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    padding-top: 15px;
+    text-align: center;
+}
+
+.user-area a {
+    color: white;
+    font-size: 14px;
+    display: block;
+    margin-bottom: 10px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.logout-btn {
+    width: 100%;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s;
+}
+
+.logout-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+</style>
+
+<div class="sidebar">
+    <h2 class="logo">JANA<br><span>Gestão de Recursos</span></h2>
+
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="reserva.html">Agendamentos</a>
+        <a href="registro.html">Retirada / Devolução</a>
+        <a href="admin.html">Admin (Recursos)</a>
+        <a href="admin-locais.html">Admin (Locais)</a>
+        <a href="admin-registros.html">Admin (Registros)</a>
+    </nav>
+
+    <div class="user-area">
+        <a href="editar-perfil.html">Editar perfil</a>
+        <button id="logoutBtn" class="logout-btn">Sair</button>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+    const token = localStorage.getItem('token');
+    if (!token) {
+        window.location.href = 'login.html';
+        return;
+    }
+
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    logoutBtn.addEventListener('click', function() {
+        localStorage.removeItem('token');
+        localStorage.removeItem('userData');
+        window.location.href = 'login.html';
+    });
+
+});
+</script>
